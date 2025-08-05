@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lehrergesundheit - FIBS Themenseite</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f8f9fa; }
+        .modal-container { max-width: 800px; margin: 2rem auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .modal-header { position: relative; height: 300px; overflow: hidden; }
+        .modal-image { width: 100%; height: 100%; object-fit: cover; }
+        .modal-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 2rem; color: white; }
+        .modal-title { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .modal-subtitle { font-size: 1.1rem; opacity: 0.9; }
+        .modal-content { padding: 2rem; }
+        .content-section { margin-bottom: 2rem; }
+        .content-section h3 { color: #28a745; margin-bottom: 1rem; font-size: 1.3rem; }
+        .content-section p { margin-bottom: 1rem; line-height: 1.7; }
+        .highlight-box { background: #e8f5e8; border-left: 4px solid #28a745; padding: 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+        .close-btn { position: fixed; top: 20px; right: 20px; background: rgba(0,0,0,0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; z-index: 1000; }
+        .close-btn:hover { background: rgba(0,0,0,0.7); }
+    </style>
+</head>
+<body>
+    <button class="close-btn" onclick="window.close()">&times;</button>
+    
+    <div class="modal-container">
+        <div class="modal-header">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=300&fit=crop" alt="Lehrergesundheit" class="modal-image">
+            <div class="modal-overlay">
+                <h1 class="modal-title">Lehrergesundheit</h1>
+                <p class="modal-subtitle">Stress bewältigen, Work-Life-Balance finden und nachhaltig gesund bleiben</p>
+            </div>
+        </div>
+        
+        <div class="modal-content">
+            <div class="content-section">
+                <h3>Gesundheit im Lehrerberuf</h3>
+                <p>Der Lehrerberuf ist anspruchsvoll und kann körperlich sowie psychisch belastend sein. Diese Themenseite bietet Ihnen Ressourcen und Fortbildungen, um Ihre Gesundheit zu erhalten und zu stärken.</p>
+                
+                <p>Lernen Sie effektive Strategien zur Stressbewältigung, Techniken für bessere Work-Life-Balance und präventive Maßnahmen für langfristige Gesundheit kennen.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h3>Fortbildungsangebot</h3>
+                <p><strong>16 Kurse verfügbar</strong><br>
+                • ALP Dillingen: Stressmanagement für Lehrkräfte<br>
+                • SCHILF-Angebote: Achtsamkeit im Schulalltag<br>
+                • Externe Partner: Burnout-Prävention<br>
+                • Online-Kurse: Entspannungstechniken</p>
+            </div>
+            
+            <div class="content-section">
+                <h3>Themenbereiche</h3>
+                <p>Von praktischen Entspannungsübungen über Zeitmanagement bis hin zu Kommunikationsstrategien - finden Sie die passenden Fortbildungen für Ihre individuellen Bedürfnisse und Ihren Schulalltag.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine Kurse - FIBS</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Modernisierte Kurse-Seite */
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .my-courses-section {
+            padding: 3rem 0;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+        }
+
+        .course-category {
+            margin-bottom: 3rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid;
+        }
+
+        .online-category .category-header {
+            border-color: #003c81;
+            color: #003c81;
+        }
+
+        .praesenz-category .category-header {
+            border-color: #28a745;
+            color: #28a745;
+        }
+
+        .category-icon {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .my-course-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            flex-direction: column;
+        }
+
+        .course-main-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .my-course-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        }
+
+        .course-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .course-content {
+            flex: 1;
+        }
+
+        .course-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 0.25rem 0;
+        }
+
+        .course-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .course-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .more-link {
+            color: #003c81;
+            text-decoration: underline;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .more-link:hover {
+            color: #003c81;
+        }
+
+        .course-btn {
+            background: rgba(0, 60, 129, 0.1);
+            color: #003c81;
+            border: 2px solid rgba(0, 60, 129, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+            min-width: 130px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .course-btn:hover {
+            background: rgba(0, 60, 129, 0.2);
+            border-color: rgba(0, 60, 129, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 60, 129, 0.2);
+        }
+
+        .course-btn.praesenz {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border-color: rgba(40, 167, 69, 0.3);
+        }
+
+        .course-btn.praesenz:hover {
+            background: rgba(40, 167, 69, 0.2);
+            border-color: rgba(40, 167, 69, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);
+        }
+
+        .course-icon {
+            font-size: 1.2rem;
+            margin-left: 0.5rem;
+        }
+
+        .course-expand-details {
+            display: none;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .my-course-item.expanded .course-expand-details {
+            display: block;
+        }
+
+        .expand-arrow {
+            font-size: 0.8rem;
+            margin-left: 0.3rem;
+            transition: transform 0.3s ease;
+        }
+
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #666;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #003c81;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            background: rgba(0, 60, 129, 0.1);
+            border: 2px solid rgba(0, 60, 129, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 60, 129, 0.15);
+            border-color: rgba(0, 60, 129, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 60, 129, 0.1);
+        }
+        
+        .certificate-btn {
+            background: rgba(76, 175, 80, 0.1) !important;
+            color: #4caf50 !important;
+            border-color: rgba(76, 175, 80, 0.3) !important;
+            cursor: default !important;
+            opacity: 0.8;
+        }
+        
+        .certificate-btn:hover {
+            background: rgba(76, 175, 80, 0.1) !important;
+            transform: none !important;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.1) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Profile Button -->
+    <div class="floating-profile-container">
+        <button class="floating-profile" id="profile-btn" onclick="toggleProfileMenu()">
+            👤
+        </button>
+        <div class="profile-dropdown" id="profile-dropdown" style="display: none;">
+            <div class="profile-menu-item">Profil</div>
+            <div class="profile-menu-item">Einstellungen</div>
+            <div class="profile-menu-item">Daten</div>
+            <div class="profile-menu-divider"></div>
+            <div class="profile-menu-item logout" onclick="logout()">Abmelden</div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section class="my-courses-section">
+            <div class="container">
+                <a href="index.html" class="back-btn">
+                    ← Zurück zur Hauptseite
+                </a>
+
+          
+
+                <!-- Online Kurse (belegt) -->
+                <div class="course-category online-category">
+                    <div class="category-header">
+                        <span class="category-icon">💻</span>
+                        <h2 class="category-title">Meine Online-Kurse</h2>
+                    </div>
+
+                    <div class="my-course-item" id="course-tabelle">
+                        <div class="course-main-row">
+                            <div class="course-info">
+                                <div class="course-content">
+                                    <h3 class="course-title">Grundlagen der Tabellenkalkulation</h3>
+                                    <p class="course-description">Formeln, Diagramme und Datenanalyse für den Schulalltag - 75% abgeschlossen</p>
+                                </div>
+                                <span class="more-link" onclick="toggleCourseDetails('tabelle')">
+                                    <span id="mehr-text-tabelle">mehr</span>
+                                    <span class="expand-arrow" id="arrow-tabelle">▼</span>
+                                </span>
+                            </div>
+                            <div class="course-actions">
+                                <a href="https://lernplattform.alp.dillingen.de/course/view.php?id=1117" target="_blank" class="course-btn">Zum Kurs</a>
+                            </div>
+                        </div>
+                        <div class="course-expand-details" id="details-tabelle">
+                            <strong>Kursinhalt:</strong><br>
+                            Lernen Sie die wichtigsten Funktionen von Excel und anderen Tabellenkalkulationsprogrammen kennen. Von einfachen Formeln bis hin zu komplexen Diagrammen – dieser Kurs vermittelt praxisnahe Fähigkeiten für den Schulalltag.<br><br>
+                            <strong>Lernziele:</strong><br>
+                            • Sichere Anwendung von Formeln und Funktionen<br>
+                            • Erstellung aussagekräftiger Diagramme<br>
+                            • Datenanalyse für Noten und Statistiken<br><br>
+                            <strong>Kursdauer:</strong> 8 Stunden Selbststudium
+                        </div>
+                    </div>
+
+                    <div class="my-course-item" id="course-lernplattform">
+                        <div class="course-main-row">
+                            <div class="course-info">
+                                <div class="course-content">
+                                    <h3 class="course-title">Lernplattformen für Einsteiger</h3>
+                                    <p class="course-description">Kurse erstellen, Materialien bereitstellen - 40% abgeschlossen</p>
+                                </div>
+                                <span class="more-link" onclick="toggleCourseDetails('lernplattform')">
+                                    <span id="mehr-text-lernplattform">mehr</span>
+                                    <span class="expand-arrow" id="arrow-lernplattform">▼</span>
+                                </span>
+                            </div>
+                            <div class="course-actions">
+                                <a href="https://lernplattform.alp.dillingen.de/course/view.php?id=1117" target="_blank" class="course-btn">Zum Kurs</a>
+                            </div>
+                        </div>
+                        <div class="course-expand-details" id="details-lernplattform">
+                            <strong>Kursinhalt:</strong><br>
+                            Entdecken Sie die Möglichkeiten digitaler Lernplattformen für den modernen Unterricht. Von der Kurserstellung bis zur Schülerverwaltung – werden Sie zum Experten für Online-Learning.<br><br>
+                            <strong>Lernziele:</strong><br>
+                            • Eigene Online-Kurse erstellen und verwalten<br>
+                            • Interaktive Lernmaterialien entwickeln<br>
+                            • Schülerfortschritte digital verfolgen<br><br>
+                            <strong>Kursdauer:</strong> 6 Stunden mit praktischen Übungen
+                        </div>
+                    </div>
+
+                    <div class="my-course-item" id="course-ki">
+                        <div class="course-main-row">
+                            <div class="course-info">
+                                <div class="course-content">
+                                    <h3 class="course-title">Künstliche Intelligenz im Unterricht</h3>
+                                    <p class="course-description">KI-Tools sinnvoll und verantwortlich einsetzen - Abgeschlossen ✅</p>
+                                </div>
+                                <button class="course-btn certificate-btn" disabled title="Zertifikat steht zum Download bereit">
+                                    📜 Zertifikat herunterladen
+                                </button>
+                                <span class="more-link" onclick="toggleCourseDetails('ki')">
+                                    <span id="mehr-text-ki">mehr</span>
+                                    <span class="expand-arrow" id="arrow-ki">▼</span>
+                                </span>
+                            </div>
+                            <div class="course-actions">
+                                <a href="https://lernplattform.alp.dillingen.de/course/view.php?id=1117" target="_blank" class="course-btn">Zum Kurs</a>
+                            </div>
+                        </div>
+                        <div class="course-expand-details" id="details-ki">
+                            <strong>Kursinhalt:</strong><br>
+                            Ein umfassender Kurs über den verantwortungsvollen Einsatz von Künstlicher Intelligenz im Bildungsbereich. Lernen Sie, KI-Tools sinnvoll zu nutzen und gleichzeitig kritisch zu hinterfragen.<br><br>
+                            <strong>Abgeschlossene Lernziele:</strong><br>
+                            • Verstehen von KI-Grundlagen und -grenzen<br>
+                            • Praktische Anwendung von KI-Tools im Unterricht<br>
+                            • Ethische Aspekte und Datenschutz<br><br>
+                            <strong>Kursbewertung:</strong> 98% - Hervorragend abgeschlossen!<br>
+                            <strong>Zertifikat:</strong> Steht zum Download bereit
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Präsenzveranstaltungen -->
+                <div class="course-category praesenz-category">
+                    <div class="category-header">
+                        <span class="category-icon">🏫</span>
+                        <h2 class="category-title">Meine Präsenz-Fortbildungen</h2>
+                    </div>
+
+                    <div class="my-course-item" id="course-robotik">
+                        <div class="course-main-row">
+                            <div class="course-info">
+                                <div class="course-content">
+                                    <h3 class="course-title">Robotik in der Grundschule</h3>
+                                    <p class="course-description">Hands-On Workshop mit Robotik-Sets - 18.08.2025, ALP Dillingen</p>
+                                </div>
+                            </div>
+                            <div class="course-actions">
+                                <button class="course-btn praesenz" onclick="toggleCourseDetails('robotik')">
+                                    <span id="mehr-text-robotik">Mehr Details</span>
+                                    <span class="expand-arrow" id="arrow-robotik">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="course-expand-details" id="details-robotik">
+                            <strong>Veranstaltungstermin:</strong><br>
+                            18.08.2025 - 09:00-16:00 Uhr<br>
+                            ALP Dillingen, Raum A.1.12<br><br>
+                            <strong>Zielgruppe:</strong> Lehrkräfte der Grundschule<br><br>
+                            <strong>Inhalte:</strong><br>
+                            • Einführung in die Robotik-Pädagogik<br>
+                            • Hands-On mit verschiedenen Robotik-Sets<br>
+                            • Programmierung mit visuellen Sprachen<br>
+                            • Unterrichtsbeispiele und Materialien<br><br>
+                            <strong>Mitzubringen:</strong> Laptop oder Tablet<br>
+                            <strong>Referent:</strong> Dr. Maria Schneider (TU München)<br>
+                            <strong>Teilnehmerzahl:</strong> Max. 16 Personen
+                        </div>
+                    </div>
+
+                    <div class="my-course-item" id="course-musik">
+                        <div class="course-main-row">
+                            <div class="course-info">
+                                <div class="course-content">
+                                    <h3 class="course-title">Digitale Musikproduktion im Unterricht</h3>
+                                    <p class="course-description">Musik digital erstellen und bearbeiten - 02.09.2025, Augsburg</p>
+                                </div>
+                            </div>
+                            <div class="course-actions">
+                                <button class="course-btn praesenz" onclick="toggleCourseDetails('musik')">
+                                    <span id="mehr-text-musik">Mehr Details</span>
+                                    <span class="expand-arrow" id="arrow-musik">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="course-expand-details" id="details-musik">
+                            <strong>Veranstaltungstermin:</strong><br>
+                            02.09.2025 - 14:00-18:00 Uhr<br>
+                            Gymnasium Augsburg, Musiksaal<br><br>
+                            <strong>Zielgruppe:</strong> Musiklehrkräfte aller Schularten<br><br>
+                            <strong>Inhalte:</strong><br>
+                            • Einführung in GarageBand und Audacity<br>
+                            • Aufnahmetechniken im Klassenzimmer<br>
+                            • Kollaborative Musikprojekte<br>
+                            • Rechtliche Aspekte bei Musikaufnahmen<br><br>
+                            <strong>Mitzubringen:</strong> Kopfhörer<br>
+                            <strong>Referent:</strong> Thomas Weber (Musikpädagoge)<br>
+                            <strong>Teilnehmerzahl:</strong> Max. 12 Personen
+                        </div>
+                    </div>
+
+                    <div class="my-course-item" id="course-mathe">
+                        <div class="course-main-row">
+                            <div class="course-info">
+                                <div class="course-content">
+                                    <h3 class="course-title">Mathematik mit Tablet-Apps</h3>
+                                    <p class="course-description">Apps und digitale Werkzeuge für Mathematikunterricht - 15.09.2025, Nürnberg</p>
+                                </div>
+                            </div>
+                            <div class="course-actions">
+                                <button class="course-btn praesenz" onclick="toggleCourseDetails('mathe')">
+                                    <span id="mehr-text-mathe">Mehr Details</span>
+                                    <span class="expand-arrow" id="arrow-mathe">▼</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="course-expand-details" id="details-mathe">
+                            <strong>Veranstaltungstermin:</strong><br>
+                            15.09.2025 - 10:00-16:00 Uhr<br>
+                            Regierung von Mittelfranken, Nürnberg<br><br>
+                            <strong>Zielgruppe:</strong> Mathematiklehrkräfte Sek I/II<br><br>
+                            <strong>Inhalte:</strong><br>
+                            • GeoGebra für den Unterricht<br>
+                            • Funktionsplotter und dynamische Geometrie<br>
+                            • Augmented Reality in der Mathematik<br>
+                            • Digitale Lernkontrollen erstellen<br><br>
+                            <strong>Mitzubringen:</strong> Tablet (iOS/Android)<br>
+                            <strong>Referentin:</strong> Prof. Dr. Lisa Müller (FAU)<br>
+                            <strong>Teilnehmerzahl:</strong> Max. 20 Personen
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>FIBS - Fortbildungsportal</h4>
+                    <p>Akademie für Lehrerfortbildung und Personalführung Dillingen</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="#">Impressum</a></li>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <p>Akademie für Lehrerfortbildung<br>
+                    und Personalführung Dillingen<br>
+                    Kardinal-von-Waldburg-Straße 6-7<br>
+                    89407 Dillingen a.d. Donau</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleCourseDetails(courseType) {
+            const courseItem = document.getElementById('course-' + courseType);
+            const detailsDiv = document.getElementById('details-' + courseType);
+            const moreTextSpan = document.getElementById('mehr-text-' + courseType);
+            const expandArrow = document.getElementById('arrow-' + courseType);
+
+            if (courseItem.classList.contains('expanded')) {
+                // Zuklappen
+                courseItem.classList.remove('expanded');
+                moreTextSpan.textContent = courseType === 'tabelle' || courseType === 'lernplattform' || courseType === 'ki' ? 'mehr' : 'Mehr Details';
+                expandArrow.textContent = '▼';
+            } else {
+                // Aufklappen
+                courseItem.classList.add('expanded');
+                moreTextSpan.textContent = 'zuklappen';
+                expandArrow.textContent = '▲';
+            }
+        }
+
+        // Profile menu functionality
+        function toggleProfileMenu() {
+            const dropdown = document.getElementById('profile-dropdown');
+            if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+                dropdown.style.display = 'block';
+            } else {
+                dropdown.style.display = 'none';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('fibs-logged-in');
+            localStorage.removeItem('fibs-username');
+            document.getElementById('profile-dropdown').style.display = 'none';
+            window.location.href = 'index.html';
+        }
+
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('fibs-logged-in') === 'true';
+            if (!isLoggedIn) {
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Close profile dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileContainer = document.querySelector('.floating-profile-container');
+            const dropdown = document.getElementById('profile-dropdown');
+            if (profileContainer && !profileContainer.contains(event.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

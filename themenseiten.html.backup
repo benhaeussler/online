@@ -1,0 +1,659 @@
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>FIBS - Fortbildungsportal</h4>
+                    <p>Akademie für Lehrerfortbildung und Personalführung Dillingen</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="#">Impressum</a></li>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <p>Akademie für Lehrerfortbildung<br>
+                    und Personalführung Dillingen<br>
+                    Kardinal-von-Waldburg-Straße 6-7<br>
+                    89407 Dillingen a.d. Donau</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel Navigation
+        function scrollCarousel(category, direction) {
+            const track = document.getElementById(category + '-track');
+            const cardWidth = 280 + 16; // Card width + gap
+            const scrollAmount = cardWidth * 2; // Scroll 2 cards at a time
+            
+            track.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Open Theme Page
+        function openThemePage(theme) {
+            const themePages = {
+                'ki-unterricht': 'modals/ki-unterricht.html',
+                'tablets-schule': 'modals/tablets-schule.html',
+                'online-tools': 'modals/online-tools.html',
+                'lehrergesundheit': 'modals/lehrergesundheit.html',
+                'englisch-digital': 'modals/englisch-digital.html',
+                'mathematik-digital': 'modals/mathematik-digital.html'
+            };
+            
+            if (themePages[theme]) {
+                window.open(themePages[theme], '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
+            } else {
+                alert('Themenseite "' + theme + '" wird in Kürze verfügbar sein.');
+            }
+        }
+        
+        // Search functionality
+        document.querySelector('.search-input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.theme-card');
+            
+            if (searchTerm.trim() === '') {
+                // Show all cards
+                cards.forEach(card => {
+                    card.style.display = 'block';
+                });
+                return;
+            }
+            
+            cards.forEach(card => {
+                const title = card.querySelector('.theme-card-title').textContent.toLowerCase();
+                const description = card.querySelector('.theme-card-description').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Login Button
+        document.querySelector('.login-btn').addEventListener('click', function() {
+            alert('Login-Funktionalität würde hier implementiert werden');
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIBS - Themenseiten</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Zusätzliche Styles für Themenseiten */
+        .themes-section {
+            padding: 2rem 0;
+            background: #f8f9fa;
+        }
+        
+        .themes-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .themes-intro h2 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .themes-intro p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .theme-category {
+            margin-bottom: 3rem;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 0 20px;
+        }
+        
+        .category-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+        
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+        
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-track {
+            display: flex;
+            gap: 1rem;
+            padding: 0 20px;
+            transition: transform 0.3s ease;
+            scroll-behavior: smooth;
+            overflow-x: auto;
+        }
+        
+        .theme-card {
+            flex: 0 0 280px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .theme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .theme-card-image {
+            height: 160px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .theme-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .theme-card-content {
+            padding: 1.5rem;
+        }
+        
+        .theme-card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        
+        .theme-card-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        
+        .theme-card-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #999;
+        }
+        
+        .course-count {
+            background: #e9ecef;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        
+        .trending-badge {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 2;
+        }
+        
+        .new-badge {
+            background: linear-gradient(135deg, #51cf66, #40c057);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 2;
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        
+        .carousel-nav:hover {
+            background: white;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .carousel-nav.prev {
+            left: 10px;
+        }
+        
+        .carousel-nav.next {
+            right: 10px;
+        }
+        
+        .carousel-nav:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        /* Mobile Anpassungen */
+        @media (max-width: 768px) {
+            .theme-card {
+                flex: 0 0 250px;
+            }
+            
+            .carousel-track {
+                padding: 0 15px;
+            }
+            
+            .category-header {
+                padding: 0 15px;
+            }
+            
+            .carousel-nav {
+                display: none;
+            }
+            
+            .carousel-track {
+                scroll-snap-type: x mandatory;
+            }
+            
+            .theme-card {
+                scroll-snap-align: start;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .theme-card {
+                flex: 0 0 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://fibs.alp.dillingen.de/_assets/df8ce80b0eb08e1269d1391b058da758/Fibs_tpl/markup/dist/images/fibs-logo.svg" alt="FIBS Logo" class="logo-img">
+                <div class="logo-text">
+                    <h1>FIBS</h1>
+                    <p>Fortbildungsportal</p>
+                </div>
+
+                <!-- MINT & Naturwissenschaften -->
+                <div class="theme-category">
+                    <div class="category-header">
+                        <span class="category-icon">🔬</span>
+                        <h3 class="category-title">MINT & Naturwissenschaften</h3>
+                    </div>
+                    <div class="carousel-container">
+                        <button class="carousel-nav prev" onclick="scrollCarousel('mint', -1)">❮</button>
+                        <div class="carousel-track" id="mint-track">
+                            <div class="theme-card" onclick="openThemePage('mathematik-digital')">
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&h=200&fit=crop" alt="Mathematik digital">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Mathematik digital erleben</h4>
+                                    <p class="theme-card-description">GeoGebra, Apps und digitale Tools für anschaulichen Mathematikunterricht</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">17 Kurse</span>
+                                        <span>ALP, RLFB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('experimente')">
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&h=200&fit=crop" alt="Experimente">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Experimente & Versuche</h4>
+                                    <p class="theme-card-description">Sichere und spannende Experimente für Physik, Chemie und Biologie</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">14 Kurse</span>
+                                        <span>ALP, RLFB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('robotik')">
+                                <div class="new-badge">✨ Beliebt</div>
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=200&fit=crop" alt="Robotik">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Robotik in der Schule</h4>
+                                    <p class="theme-card-description">LEGO Mindstorms, Arduino und Calliope für spielerisches Programmieren</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">12 Kurse</span>
+                                        <span>ALP, Sonstige</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-nav next" onclick="scrollCarousel('mint', 1)">❯</button>
+                    </div>
+                </div>
+
+                <!-- Schulentwicklung & Führung -->
+                <div class="theme-category">
+                    <div class="category-header">
+                        <span class="category-icon">🏫</span>
+                        <h3 class="category-title">Schulentwicklung & Führung</h3>
+                    </div>
+                    <div class="carousel-container">
+                        <button class="carousel-nav prev" onclick="scrollCarousel('leadership', -1)">❮</button>
+                        <div class="carousel-track" id="leadership-track">
+                            <div class="theme-card" onclick="openThemePage('schulleitung')">
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=200&fit=crop" alt="Schulleitung">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Schulleitung & Management</h4>
+                                    <p class="theme-card-description">Führungskompetenzen, Teambuilding und strategische Schulentwicklung</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">13 Kurse</span>
+                                        <span>ALP, RLFB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('qualitaetsentwicklung')">
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=200&fit=crop" alt="Qualitätsentwicklung">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Qualitätsentwicklung</h4>
+                                    <p class="theme-card-description">Evaluation, Feedback-Kultur und kontinuierliche Verbesserung</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">10 Kurse</span>
+                                        <span>ALP, SCHILF</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('digitale-transformation')">
+                                <div class="trending-badge">🔥 Top</div>
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=200&fit=crop" alt="Digitale Transformation">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Digitale Transformation</h4>
+                                    <p class="theme-card-description">Schulen erfolgreich in die digitale Zukunft führen und Wandel gestalten</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">18 Kurse</span>
+                                        <span>Alle Anbieter</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-nav next" onclick="scrollCarousel('leadership', 1)">❯</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+                <!-- Gesundheit & Wohlbefinden -->
+                <div class="theme-category">
+                    <div class="category-header">
+                        <span class="category-icon">🌱</span>
+                        <h3 class="category-title">Gesundheit & Wohlbefinden</h3>
+                    </div>
+                    <div class="carousel-container">
+                        <button class="carousel-nav prev" onclick="scrollCarousel('health', -1)">❮</button>
+                        <div class="carousel-track" id="health-track">
+                            <div class="theme-card" onclick="openThemePage('lehrergesundheit')">
+                                <div class="trending-badge">🔥 Beliebt</div>
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=200&fit=crop" alt="Lehrergesundheit">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Lehrergesundheit</h4>
+                                    <p class="theme-card-description">Stress bewältigen, Work-Life-Balance finden und nachhaltig gesund bleiben</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">16 Kurse</span>
+                                        <span>ALP, SCHILF</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('bewegung-sport')">
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=200&fit=crop" alt="Bewegung und Sport">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Bewegung & Sport</h4>
+                                    <p class="theme-card-description">Innovative Sportarten, Bewegungsförderung und moderne Sportpädagogik</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">13 Kurse</span>
+                                        <span>RLFB, Sonstige</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('ernaehrung')">
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&h=200&fit=crop" alt="Ernährung">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Ernährung & Gesundheit</h4>
+                                    <p class="theme-card-description">Gesunde Ernährung im Schulalltag und ernährungspädagogische Konzepte</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">9 Kurse</span>
+                                        <span>ALP, SCHILF</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-nav next" onclick="scrollCarousel('health', 1)">❯</button>
+                    </div>
+                </div>
+
+                <!-- Sprachen & Kommunikation -->
+                <div class="theme-category">
+                    <div class="category-header">
+                        <span class="category-icon">🗣️</span>
+                        <h3 class="category-title">Sprachen & Kommunikation</h3>
+                    </div>
+                    <div class="carousel-container">
+                        <button class="carousel-nav prev" onclick="scrollCarousel('languages', -1)">❮</button>
+                        <div class="carousel-track" id="languages-track">
+                            <div class="theme-card" onclick="openThemePage('englisch-digital')">
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=200&fit=crop" alt="Englisch digital">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Englisch mit digitalen Medien</h4>
+                                    <p class="theme-card-description">Apps, Online-Tools und innovative Methoden für modernen Englischunterricht</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">19 Kurse</span>
+                                        <span>ALP, RLFB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('daz-integration')">
+                                <div class="trending-badge">🔥 Wichtig</div>
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=200&fit=crop" alt="DaZ Integration">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Deutsch als Zweitsprache</h4>
+                                    <p class="theme-card-description">Integration fördern und Sprachbarrieren überwinden im Schulalltag</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">22 Kurse</span>
+                                        <span>Alle Anbieter</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('kommunikation')">
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400&h=200&fit=crop" alt="Kommunikation">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Kommunikation & Rhetorik</h4>
+                                    <p class="theme-card-description">Gesprächsführung, Präsentationstechniken und schwierige Gespräche meistern</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">11 Kurse</span>
+                                        <span>ALP, SCHILF</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-nav next" onclick="scrollCarousel('languages', 1)">❯</button>
+                    </div>
+                </div>
+
+                <!-- Digitale Bildung & Medien -->
+                <div class="theme-category">
+                    <div class="category-header">
+                        <span class="category-icon">💻</span>
+                        <h3 class="category-title">Digitale Bildung & Medien</h3>
+                    </div>
+                    <div class="carousel-container">
+                        <button class="carousel-nav prev" onclick="scrollCarousel('digital', -1)">❮</button>
+                        <div class="carousel-track" id="digital-track">
+                            <div class="theme-card" onclick="openThemePage('ki-unterricht')">
+                                <div class="trending-badge">🔥 Trending</div>
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=200&fit=crop" alt="KI im Unterricht">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Künstliche Intelligenz im Unterricht</h4>
+                                    <p class="theme-card-description">ChatGPT, Bildgeneratoren und KI-Tools sinnvoll im Bildungsbereich einsetzen</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">24 Kurse</span>
+                                        <span>Alle Anbieter</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('tablets-schule')">
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=400&h=200&fit=crop" alt="Tablets in der Schule">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Tablets in der Schule</h4>
+                                    <p class="theme-card-description">iPad, Android-Tablets und Windows-Geräte erfolgreich im Unterricht nutzen</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">18 Kurse</span>
+                                        <span>ALP, RLFB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('online-tools')">
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop" alt="Online-Tools">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Kollaborative Online-Tools</h4>
+                                    <p class="theme-card-description">Miro, Padlet, Mentimeter und andere Tools für interaktiven Unterricht</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">15 Kurse</span>
+                                        <span>Alle Anbieter</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="theme-card" onclick="openThemePage('medienkompetenz')">
+                                <div class="new-badge">✨ Neu</div>
+                                <div class="theme-card-image">
+                                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=200&fit=crop" alt="Medienkompetenz">
+                                </div>
+                                <div class="theme-card-content">
+                                    <h4 class="theme-card-title">Medienkompetenz vermitteln</h4>
+                                    <p class="theme-card-description">Fake News erkennen, Datenschutz und kritisches Denken im digitalen Zeitalter</p>
+                                    <div class="theme-card-stats">
+                                        <span class="course-count">12 Kurse</span>
+                                        <span>ALP, Sonstige</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-nav next" onclick="scrollCarousel('digital', 1)">❯</button>
+                    </div>
+                </div>
+            </div>
+            <div class="user-actions">
+                <button class="login-btn">Anmelden</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section mit Suche -->
+        <section class="hero-section">
+            <div class="container">
+                <h1 class="hero-title">Fortbildungsthemen entdecken</h1>
+                <p class="hero-subtitle">Stöbern Sie in unseren Themenwelten und finden Sie passende Fortbildungen</p>
+                
+                <!-- Suchfeld -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" placeholder="Suchen Sie nach Themen oder Stichworten..." class="search-input">
+                        <button class="search-btn" type="button">
+                            <span class="search-icon">🔍</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Themenseiten Carousels -->
+        <section class="themes-section">
+            <div class="container">
+                <div class="themes-intro">
+                    <h2>Entdecken Sie unsere Themenwelten</h2>
+                    <p>Spezialisierte Themenseiten mit Fortbildungen aller Anbieter - von der ALP Dillingen bis zu regionalen Anbietern</p>
+                </div>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIBS - Fortbildungsportal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating UI Elements -->
+    <div class="floating-logo" onclick="window.location.href='index.html'">
+        <img src="https://fibs.alp.dillingen.de/_assets/df8ce80b0eb08e1269d1391b058da758/Fibs_tpl/markup/dist/images/fibs-logo.svg" alt="FIBS Logo" class="logo-img">
+    </div>
+    
+    <!-- Floating Profile Button -->
+    <div class="floating-profile-container" id="profile-container" style="display: none;">
+        <button class="floating-profile" id="profile-btn" onclick="toggleProfileMenu()">
+            👤
+        </button>
+        <div class="profile-dropdown" id="profile-dropdown" style="display: none;">
+            <div class="profile-menu-item">Profil</div>
+            <div class="profile-menu-item">Einstellungen</div>
+            <div class="profile-menu-item">Daten</div>
+            <div class="profile-menu-divider"></div>
+            <div class="profile-menu-item logout" onclick="logout()">Abmelden</div>
+        </div>
+    </div>
+    
+    <a href="meine-kurse.html" class="floating-login" id="meine-kurse-btn" style="display: none;">Meine Kurse</a>
+
+    <main class="main-content">
+        <!-- Video Hero Section -->
+        <section class="video-hero">
+            <div class="video-background">
+                <video autoplay muted loop playsinline>
+                    <source src="https://download.sodix.de/api/content/data/SODIX-0001129420.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <div class="container">
+                    <h1 class="hero-main-title">Schön, dass Sie da sind!</h1>
+                    <p class="hero-main-subtitle">Entdecken Sie das vielfältige Angebot der bayerischen Lehrkräftefortbildung</p>
+                    <div class="hero-cta" id="hero-cta" style="display: none; justify-content: center;">
+                        <button class="cta-primary" onclick="document.querySelector('.search-section').scrollIntoView({behavior: 'smooth'})">
+                            Jetzt Fortbildung finden
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Highlights -->
+        <section class="featured-highlights">
+            <div class="container">
+                <h2 class="section-title">Aktuelle Highlights</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card" onclick="openModal('modals/was-ist-echt.html'); return false;">
+                        <div class="highlight-image">
+                            <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=400&h=300&fit=crop" alt="Podcast">
+                        </div>
+                        <div class="highlight-content">
+                            <h3>Was ist echt?</h3>
+                            <p>Über Fakten in Zeiten von KI, Fakes und Desinformation</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-card" onclick="openModal('modals/digitaler-unterricht.html'); return false;">
+                        <div class="highlight-image">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=300&fit=crop" alt="Guter Unterricht">
+                        </div>
+                        <div class="highlight-content">
+                            <h3>Guter Unterricht in einer digitalen Welt</h3>
+                            <p>Moderne Methoden für zeitgemäße Bildung</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-card" onclick="openModal('modals/radfahren.html'); return false;">
+                        <div class="highlight-image">
+                            <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=400&h=300&fit=crop" alt="Radfahren">
+                        </div>
+                        <div class="highlight-content">
+                            <h3>Radfahren in Schulen</h3>
+                            <p>Sicherheit und Spaß auf zwei Rädern</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <h2 class="search-title">Finden Sie Ihre passende Fortbildung</h2>
+                <p class="search-subtitle">Nutzen Sie unsere Suchfunktionen und Filter für gezielte Ergebnisse</p>
+                
+                <!-- Format Toggle Switch -->
+                <div class="format-toggle">
+                    <button class="toggle-btn" data-format="online">ONLINE</button>
+                    <button class="toggle-btn" data-format="alle">ALLE</button>
+                    <button class="toggle-btn" data-format="praesenz">PRÄSENZ</button>
+                </div>
+                
+                <!-- Filter Section (initially hidden) -->
+                <div class="filter-section" id="filter-section" style="display: none;">
+                    <div class="filter-group">
+                        <label for="format-filter" id="format-label">Format:</label>
+                        <select id="format-filter" class="filter-select">
+                            <option value="">Alle Formate</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="digcompedu-filter">DigCompEdu Bavaria:</label>
+                        <select id="digcompedu-filter" class="filter-select">
+                            <option value="">Alle Bereiche</option>
+                            <option value="1.1">1.1 Berufsbezogene Kommunikation</option>
+                            <option value="1.2">1.2 Zusammenarbeit</option>
+                            <option value="2.1">2.1 Auswählen digitaler Ressourcen</option>
+                            <option value="3.1">3.1 Lehren</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group" id="provider-group" style="display: none;">
+                        <label for="provider-filter">Anbieter:</label>
+                        <select id="provider-filter" class="filter-select">
+                            <option value="">Alle Anbieter</option>
+                            <option value="alp">ALP Dillingen</option>
+                            <option value="rlfb">RLFB</option>
+                            <option value="schilf">SCHILF</option>
+                            <option value="sonstige">Sonstige</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Suchfeld -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" placeholder="Suchen Sie nach Fortbildungen..." class="search-input">
+                        <button class="search-btn" type="button">
+                            <span class="search-icon">🔍</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kurs-Listen -->
+        <section class="courses-section">
+            <div class="container">
+                <!-- Themenwelten Header -->
+                <div class="themes-header" id="themes-header" style="display: none;">
+                    <h2 class="themes-title">Themenwelten entdecken</h2>
+                    <p class="themes-subtitle">Stöbern Sie in unseren kuratierten Fortbildungsbereichen</p>
+                </div>
+                
+                <div class="courses-list" id="online-courses">
+                    <!-- Online Kurse werden hier dynamisch eingefügt -->
+                </div>
+                
+                <div class="courses-list" id="praesenz-courses" style="display: none;">
+                    <!-- Präsenz Kurse werden hier dynamisch eingefügt -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>FIBS - Fortbildungsportal</h4>
+                    <p>Akademie für Lehrerfortbildung und Personalführung Dillingen</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="#">Impressum</a></li>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <p>Akademie für Lehrerfortbildung<br>
+                    und Personalführung Dillingen<br>
+                    Kardinal-von-Waldburg-Straße 6-7<br>
+                    89407 Dillingen a.d. Donau</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Netflix-style Login Modal -->
+    <div id="login-modal" class="login-modal" style="display: none;">
+        <div class="login-overlay" onclick="handleOverlayClick()"></div>
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <img src="https://fibs.alp.dillingen.de/_assets/df8ce80b0eb08e1269d1391b058da758/Fibs_tpl/markup/dist/images/fibs-logo.svg" alt="FIBS Logo">
+                </div>
+                <button class="login-close" onclick="handleCloseClick()">×</button>
+            </div>
+            
+            <div class="login-content">
+                <h1>Willkommen zurück!</h1>
+                <p>Melden Sie sich an, um auf Ihre Kurse zuzugreifen</p>
+                
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="login-field">
+                        <input type="text" id="username" placeholder="Benutzername" required>
+                    </div>
+                    
+                    <div class="login-field">
+                        <input type="password" id="password" placeholder="Passwort" required>
+                    </div>
+                    
+                    <button type="submit" class="login-submit">Anmelden</button>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="themes.js"></script>
+    <script>
+        // Authentication Management
+        function initAuth() {
+            const isLoggedIn = localStorage.getItem('fibs-logged-in') === 'true';
+            if (isLoggedIn) {
+                showMainContent();
+            } else {
+                showLogin();
+            }
+        }
+        
+        function showLogin() {
+            document.getElementById('login-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            hideMainContent();
+        }
+        
+        function closeLogin() {
+            document.getElementById('login-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function handleOverlayClick() {
+            // Only close if user is already logged in
+            const isLoggedIn = localStorage.getItem('fibs-logged-in') === 'true';
+            if (isLoggedIn) {
+                closeLogin();
+            }
+        }
+        
+        function handleCloseClick() {
+            // Only close if user is already logged in
+            const isLoggedIn = localStorage.getItem('fibs-logged-in') === 'true';
+            if (isLoggedIn) {
+                closeLogin();
+            }
+        }
+        
+        function showMainContent() {
+            document.getElementById('meine-kurse-btn').style.display = 'block';
+            document.getElementById('hero-cta').style.display = 'flex';
+            document.getElementById('profile-container').style.display = 'block';
+        }
+        
+        function hideMainContent() {
+            document.getElementById('meine-kurse-btn').style.display = 'none';
+            document.getElementById('hero-cta').style.display = 'none';
+            document.getElementById('profile-container').style.display = 'none';
+        }
+        
+        // Profile menu functionality
+        function toggleProfileMenu() {
+            const dropdown = document.getElementById('profile-dropdown');
+            if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+                dropdown.style.display = 'block';
+            } else {
+                dropdown.style.display = 'none';
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('fibs-logged-in');
+            localStorage.removeItem('fibs-username');
+            document.getElementById('profile-dropdown').style.display = 'none';
+            showLogin();
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'test' && password === 'test') {
+                localStorage.setItem('fibs-logged-in', 'true');
+                localStorage.setItem('fibs-username', username);
+                closeLogin();
+                showMainContent();
+            } else {
+                alert('Ungültige Anmeldedaten. Versuchen Sie test/test');
+            }
+        }
+        
+        // Initialize authentication on page load
+        document.addEventListener('DOMContentLoaded', initAuth);
+        
+        // Close profile dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileContainer = document.querySelector('.floating-profile-container');
+            const dropdown = document.getElementById('profile-dropdown');
+            if (profileContainer && !profileContainer.contains(event.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+        
+        // ESC key to close modal (only if logged in)
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const isLoggedIn = localStorage.getItem('fibs-logged-in') === 'true';
+                if (isLoggedIn) {
+                    closeLogin();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
